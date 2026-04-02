@@ -85,6 +85,8 @@ model Product {
   audits                Audit[]
   competitorInsights    CompetitorInsight[]
   alerts                Alert[]
+
+  @@unique([connectionId, externalId])
 }
 
 model Audit {

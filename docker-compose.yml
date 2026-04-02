@@ -16,6 +16,18 @@ services:
       timeout: 5s
       retries: 5
 
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: build-prod
+    command: npx prisma migrate deploy
+    env_file:
+      - .env.docker
+    depends_on:
+      db:
+        condition: service_healthy
+
   app:
     build:
       context: .
@@ -23,6 +35,8 @@ services:
     restart: always
     ports:
       - "3000:3000"
+    env_file:
+      - .env.docker
     environment:
       DATABASE_URL: ${DATABASE_URL}
       GEMINI_API_KEY: ${GEMINI_API_KEY}
@@ -36,6 +50,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
 
 volumes:
   postgres_data:

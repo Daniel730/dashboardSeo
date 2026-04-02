@@ -1,4 +1,15 @@
-import styles from '@/styles/dashboard.module.css';
+import {
+  Card,
+  Title,
+  Text,
+  Badge,
+  Table,
+  TableHead,
+  TableHeaderCell,
+  TableBody,
+  TableRow,
+  TableCell,
+} from '@tremor/react';
 
 interface Alert {
   id: string;
@@ -7,33 +18,44 @@ interface Alert {
   sentAt: string;
 }
 
-interface AlertsListProps {
-  alerts: Alert[];
+type TremorColor = 'red' | 'yellow' | 'blue' | 'gray';
+
+function severityColor(severity: string): TremorColor {
+  if (severity === 'CRITICAL') return 'red';
+  if (severity === 'MEDIUM') return 'yellow';
+  return 'blue';
 }
 
-export function AlertsList({ alerts }: AlertsListProps) {
-  if (alerts.length === 0) {
-    return (
-      <div className={styles.card}>
-        <h3>Alertas Recentes</h3>
-        <p style={{ fontSize: '1rem', color: '#666' }}>Nenhum alerta no momento.</p>
-      </div>
-    );
-  }
-
+export function AlertsList({ alerts }: { alerts: Alert[] }) {
   return (
-    <div className={styles.card}>
-      <h3>Alertas Recentes</h3>
-      <ul className={styles.alertsList}>
-        {alerts.map((alert) => (
-          <li key={alert.id} className={styles.alertItem} data-severity={alert.severity}>
-            <strong>[{alert.severity}]</strong> {alert.message}
-            <span className={styles.alertDate}>
-              {new Date(alert.sentAt).toLocaleDateString()}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <Card>
+      <Title>Alertas Recentes</Title>
+      {alerts.length === 0 ? (
+        <Text className="mt-4 text-gray-400">Nenhum alerta no momento.</Text>
+      ) : (
+        <Table className="mt-4">
+          <TableHead>
+            <TableRow>
+              <TableHeaderCell>Severidade</TableHeaderCell>
+              <TableHeaderCell>Mensagem</TableHeaderCell>
+              <TableHeaderCell>Data</TableHeaderCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {alerts.map((alert) => (
+              <TableRow key={alert.id}>
+                <TableCell>
+                  <Badge color={severityColor(alert.severity)}>{alert.severity}</Badge>
+                </TableCell>
+                <TableCell>{alert.message}</TableCell>
+                <TableCell className="text-gray-500 text-sm">
+                  {new Date(alert.sentAt).toLocaleDateString('pt-PT')}
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      )}
+    </Card>
   );
 }

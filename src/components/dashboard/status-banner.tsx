@@ -1,4 +1,5 @@
-import styles from '@/styles/dashboard.module.css';
+import { Callout } from '@tremor/react';
+import { AlertTriangle, RefreshCw } from 'lucide-react';
 
 interface StatusBannerProps {
   lastSyncedAt: Date | null;
@@ -7,21 +8,29 @@ interface StatusBannerProps {
 
 export function StatusBanner({ lastSyncedAt, isSyncing }: StatusBannerProps) {
   if (isSyncing) {
-    return <div className={styles.bannerInfo}>Sincronizando dados agora...</div>;
+    return (
+      <Callout title="Sincronização em curso" icon={RefreshCw} color="blue">
+        A sincronizar dados com o marketplace...
+      </Callout>
+    );
   }
 
   if (!lastSyncedAt) {
-    return <div className={styles.bannerWarning}>Nenhum dado sincronizado ainda.</div>;
+    return (
+      <Callout title="Sem dados sincronizados" icon={AlertTriangle} color="yellow">
+        Nenhum dado sincronizado ainda. Configure a sua loja para começar.
+      </Callout>
+    );
   }
 
-  const hoursSinceSync = (new Date().getTime() - lastSyncedAt.getTime()) / (1000 * 60 * 60);
+  const hoursSinceSync =
+    (Date.now() - new Date(lastSyncedAt).getTime()) / (1000 * 60 * 60);
 
   if (hoursSinceSync > 24) {
     return (
-      <div className={styles.bannerWarning}>
-        <strong>Dados Desatualizados:</strong> Última sincronização foi há mais de 24 horas. 
-        Tentando reconectar...
-      </div>
+      <Callout title="Dados Desatualizados" icon={AlertTriangle} color="red">
+        Última sincronização há mais de 24 horas. A tentar reconectar...
+      </Callout>
     );
   }
 

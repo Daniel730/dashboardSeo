@@ -65,3 +65,10 @@ TDD is mandatory: write failing tests first, then implement. All new services ne
 The app runs with `docker compose up`. The `db` service is PostgreSQL 16 on port 5433 (mapped from 5432). The `app` service depends on `db` being healthy. Configure environment in `.env.docker` (copy from `.env.docker` and fill in real keys before running).
 
 The Dockerfile uses multi-stage builds: deps → builder → test (runs Vitest) → build-prod → runner. The test stage runs during `docker build`, so failing tests block the build.
+
+## Active Technologies
+- Node.js 20 (Alpine base image), TypeScript / Next.js (App Router) + Docker Engine, Docker Compose V2, PostgreSQL 16 Alpine, Prisma ORM (client generation inside build), Vitest (test runner in Docker test stage) (002-dockerize-app)
+- PostgreSQL 16 — containerised, port 5433 on host (002-dockerize-app)
+
+## Recent Changes
+- 002-dockerize-app: Added Node.js 20 (Alpine base image), TypeScript / Next.js (App Router) + Docker Engine, Docker Compose V2, PostgreSQL 16 Alpine, Prisma ORM (client generation inside build), Vitest (test runner in Docker test stage)

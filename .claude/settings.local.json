@@ -1,7 +1,13 @@
 {
   "permissions": {
     "allow": [
-      "Bash(git -C /mnt/c/Users/Danie/Desktop/faculdade/dashboardSeo log --oneline)"
+      "Bash(git -C /mnt/c/Users/Danie/Desktop/faculdade/dashboardSeo log --oneline)",
+      "Bash(bash .specify/scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks 2>&1)",
+      "mcp__plugin_context-mode_context-mode__ctx_batch_execute",
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "mcp__plugin_context-mode_context-mode__ctx_execute",
+      "Bash(bash:*)"
     ]
   },
   "enabledPlugins": {
